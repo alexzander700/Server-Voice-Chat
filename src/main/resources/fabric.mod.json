@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "servervoicechat",
+  "version": "${version}",
+  "name": "ServerVoiceChat",
+  "description": "Allows you to use Simple Voice Chat on servers that don't have it",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/servervoicechat/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "com.ingotcraft.alexzander700.servervoicechat.client.ServervoicechatDataGenerator"
+    ],
+    "client": [
+      "com.ingotcraft.alexzander700.servervoicechat.client.ServervoicechatClient"
+    ],
+    "main": [
+      "com.ingotcraft.alexzander700.servervoicechat.Servervoicechat"
+    ]
+  },
+  "mixins": [
+    "servervoicechat.mixins.json",
+    {
+      "config": "servervoicechat.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
